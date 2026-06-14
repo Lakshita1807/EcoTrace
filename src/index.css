@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply bg-cream font-sans text-charcoal scroll-smooth h-full;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    @apply font-bold text-primary;
+  }
+}
+
+/* Leaf/Motif floating decorative elements animation */
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 8s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Custom Slide Transitions */
+.slide-active {
+  animation: slideActive 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideActive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Done Checkbox Bounce Animation */
+.checkbox-bounce:active {
+  transform: scale(0.9);
+}
+
+/* Gauge circle stroke-dasharray transitions */
+.gauge-circle {
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+/* Sparkline hover helper */
+.sparkline-dot {
+  transition: r 0.2s ease;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-cream;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-accent/40 rounded-full transition-colors duration-200;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-accent/70;
+}
+
+/* Google Translate Widget Customizations */
+.goog-te-gadget-simple {
+  background-color: rgba(26, 60, 43, 0.05) !important;
+  border: 1px solid rgba(26, 60, 43, 0.1) !important;
+  border-radius: 12px !important;
+  padding: 5px 10px !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+.goog-te-gadget-simple img {
+  display: none !important;
+}
+.goog-te-gadget-simple span {
+  color: #1A3C2B !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+.goog-te-banner-frame.skiptranslate, .goog-te-banner {
+  display: none !important;
+}
+body {
+  top: 0px !important;
+}
+.goog-te-menu-value {
+  margin: 0 !important;
+}
+.goog-te-menu-value span:nth-child(3) {
+  display: none !important;
+}
+.goog-te-menu-value span:nth-child(5) {
+  display: none !important;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+}
+.scrollbar-none {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+
