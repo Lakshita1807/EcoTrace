@@ -68,7 +68,7 @@ export const calculateCarbonScore = (inputs) => {
 
   // 3. Diet CO2 (tons/year)
   const dietBase = EMISSION_FACTORS.diet[meatFrequency] || 1.0;
-  const foodWasteAddition = EMISSION_FACTORS.foodWaste[foodWaste] || 0.15;
+  const foodWasteAddition = EMISSION_FACTORS.foodWaste[foodWaste] ?? 0.15;
   const dietTons = dietBase + foodWasteAddition;
 
   // 4. Shopping CO2 (tons/year)
