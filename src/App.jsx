@@ -197,8 +197,9 @@ export default function App() {
       triggerToast('You have already logged your ecocheck for today! Keep up the green work 🌱');
       return;
     }
-
-    setStreak(prev => prev + 1);
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    setStreak(prev => lastStreakLog === yesterday.toDateString() ? prev + 1 : 1);
     setLastStreakLog(today);
     triggerToast('EcoCheck logged! Your consistency seedling is growing 🌿');
   };
