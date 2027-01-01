@@ -7,3 +7,12 @@ README.md
 task.md
 walkthrough.md
 implementation_plan.md
+
+# Local environment files and private keys
+.env
+.env.*
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
