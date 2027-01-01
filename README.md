@@ -1,4 +1,5 @@
 <div align="center">
+
 # 🌿 EcoTrace
 
 **Small everyday choices. A clearer picture of your carbon footprint.**
