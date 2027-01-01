@@ -27,8 +27,8 @@ Built independently for **Prompt Wars Virtual**, organised by Google for Develop
 | Interactive dashboard | Visualise category breakdown and progress using charts. |
 | Personalised actions | Get suggestions and track completed actions over time. |
 | What-if simulator | Compare the estimated effect of alternative habits. |
-| Local demo profiles | Explore and save demo progress in a single browser without a backend. |
-| Translation | Translate the page using the available Google Translate widget. |
+| Local demo profiles | Explore and save progress in a single browser without a backend. |
+| Translation | Use your browser’s built-in page translation, when available. |
 
 ## Getting started
 
@@ -46,6 +46,13 @@ Open the local URL printed by Vite. Alternatively, build and preview the static 
 ```bash
 npm run build
 npm run preview
+```
+
+Check code and profile-migration behaviour with:
+
+```bash
+npm run lint
+node --test tests/profiles.test.js
 ```
 
 To run the configured Docker image locally:
@@ -80,7 +87,7 @@ src/
 ├── components/     # Questionnaire, dashboard, actions and simulator
 ├── utils/          # Carbon calculations
 ├── App.jsx         # App state and navigation
-└── main.jsx        # React entry point
+└── main.jsx        # React entry point and local credential cleanup
 public/             # Static assets
 Dockerfile          # Container build
 nginx.conf          # Static-site serving
@@ -89,9 +96,9 @@ nginx.conf          # Static-site serving
 ## Privacy and limitations
 
 - Emission figures are estimates, not measured or certified reductions.
-- Demo accounts are browser-local and do not provide secure production authentication. Do not enter real passwords or confidential information.
+- Local demo profiles do not request or store passwords. They are not authentication: anyone with access to this browser can select a profile. Use a nickname and do not enter confidential information.
 - Browser storage may be cleared or accessed by anyone using the same browser profile. Data does not sync between devices.
-- Third-party page translation and font services may make external network requests.
+- The app no longer injects a third-party translation script. Google Fonts may still make external network requests. Use your browser’s built-in translation if needed.
 - For security reporting, see [SECURITY.md](SECURITY.md).
 
 ## Author
