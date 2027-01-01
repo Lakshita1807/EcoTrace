@@ -56,26 +56,6 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState('');
   const [showToast, setShowToast] = useState(false);
 
-  // Dynamic Google Translate initialization
-  useEffect(() => {
-    if (document.getElementById('google-translate-script')) return;
-
-    window.googleTranslateElementInit = () => {
-      new window.google.translate.TranslateElement(
-        { pageLanguage: 'en', layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE },
-        'google_translate_element'
-      );
-    };
-
-    const addScript = document.createElement('script');
-    addScript.id = 'google-translate-script';
-    addScript.setAttribute(
-      'src',
-      '//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'
-    );
-    document.body.appendChild(addScript);
-  }, []);
-
   // Sync user data to localStorage when states change
   useEffect(() => {
     if (currentUser) {
@@ -273,11 +253,6 @@ export default function App() {
                 Carbon Tracker
               </span>
             </div>
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-3 ml-auto mr-2 md:mr-4">
-            {/* Google Translate target container */}
-            <div id="google_translate_element" className="google-translate-container"></div>
           </div>
 
           {currentUser && (
