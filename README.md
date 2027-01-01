@@ -12,6 +12,8 @@ An interactive carbon footprint estimator designed around Indian households.
 
 </div>
 
+> **Demo status:** run locally using the setup instructions below. No public application URL is currently verified.
+
 ---
 
 ## Overview
